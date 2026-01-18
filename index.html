@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Carrito Vehilujos</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding-top: 80px;
+  background: #f7f7f7;
+}
+
+/* Barra superior fija */
+#barra-carrito {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #6a1b9a;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  z-index: 9999;
+}
+
+#contador {
+  background: red;
+  border-radius: 50%;
+  padding: 2px 7px;
+  font-size: 12px;
+  margin-left: 5px;
+}
+
+#whatsapp {
+  background: #25D366;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  display: none;
+}
+
+.producto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.producto button {
+  background: #6a1b9a;
+  color: #fff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Barra fija -->
+<div id="barra-carrito">
+  <div>🧺 Canasta <span id="contador">0</span></div>
+  <a id="whatsapp" target="_blank">📲 Pedir por WhatsApp</a>
+</div>
+
+<h3>Arma tu pedido de bombillos aquí</h3>
+
+<div class="producto">
+  <span>Ref. 48031</span>
+  <button onclick="agregar('Ref. 48031')">Agregar</button>
+</div>
+
+<div class="producto">
+  <span>Ref. 48039</span>
+  <button onclick="agregar('Ref. 48039')">Agregar</button>
+</div>
+
+<div class="producto">
+  <span>Ref. 48328</span>
+  <button onclick="agregar('Ref. 48328')">Agregar</button>
+</div>
+
+<div class="producto">
+  <span>Ref. 17635</span>
+  <button onclick="agregar('Ref. 17635')">Agregar</button>
+</div>
+
+<div class="producto">
+  <span>Ref. 17916</span>
+  <button onclick="agregar('Ref. 17916')">Agregar</button>
+</div>
+
+<div class="producto">
+  <span>Ref. 17316</span>
+  <button onclick="agregar('Ref. 17316')">Agregar</button>
+</div>
+
+<script>
+let carrito = [];
+
+function agregar(item) {
+  carrito.push(item);
+  document.getElementById("contador").innerText = carrito.length;
+
+  let lista = carrito.map(p => "- " + p).join("%0A");
+  let mensaje = "Hola, estoy interesado en estos bombillos:%0A" + lista;
+  let link = "https://wa.me/573177614180?text=" + mensaje;
+
+  let btn = document.getElementById("whatsapp");
+  btn.href = link;
+  btn.style.display = "inline-block";
+}
+</script>
+
+</body>
+</html>
